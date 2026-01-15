@@ -1,0 +1,138 @@
+/*
+Theme Name: Obsidian Intelligence (OSINT)
+Theme URI: https://obsidian-intel.io
+Author: OSINT Agency
+Description: A minimalist, high-precision theme for intelligence agencies and open-source investigators.
+Version: 1.0.0
+Text Domain: obsidian-intel
+*/
+
+/* --- Design Tokens --- */
+:root {
+    /* Color Palette: "The Midnight Desk" */
+    --brand-primary: #0ea5e9;      /* Signal Blue */
+    --brand-accent: #f59e0b;       /* Data Alert Gold */
+    --bg-dark: #0f172a;            /* Deep Space Navy */
+    --bg-surface: #1e293b;         /* Desktop Slate */
+    --text-main: #f8fafc;          /* High-readability White */
+    --text-muted: #94a3b8;         /* Sub-text Grey */
+    --border-ui: #334155;          /* Subtle Wireframes */
+
+    /* Typography */
+    --font-mono: 'JetBrains Mono', 'SF Mono', monospace; /* For Data/Metadata */
+    --font-sans: 'Inter', system-ui, sans-serif;         /* For Intel Reports */
+
+    /* Spacing & Layout */
+    --container-xl: 1280px;
+    --section-padding: 5rem 1.5rem;
+}
+
+/* --- Global Reset & Foundation --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .intel-meta {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* --- Layout Components --- */
+.container {
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* Minimalist Navigation */
+.site-header {
+    border-bottom: 1px solid var(--border-ui);
+    padding: 1.5rem 0;
+    background: rgba(15, 23, 42, 0.9);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-menu ul {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-menu a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-family: var(--font-mono);
+    transition: color 0.2s ease;
+}
+
+.nav-menu a:hover {
+    color: var(--brand-primary);
+}
+
+/* --- Blog Section (The Intelligence Feed) --- */
+.blog-feed {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 2.5rem;
+}
+
+.post-card {
+    border: 1px solid var(--border-ui);
+    padding: 2rem;
+    transition: border-color 0.3s ease;
+}
+
+.post-card:hover {
+    border-color: var(--brand-primary);
+}
+
+.post-meta {
+    color: var(--brand-accent);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.post-title a {
+    color: var(--text-main);
+    text-decoration: none;
+}
+
+/* --- Functional UI Elements --- */
+.btn-intel {
+    display: inline-block;
+    background: transparent;
+    border: 1px solid var(--brand-primary);
+    color: var(--brand-primary);
+    padding: 0.75rem 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-intel:hover {
+    background: var(--brand-primary);
+    color: var(--bg-dark);
+}
